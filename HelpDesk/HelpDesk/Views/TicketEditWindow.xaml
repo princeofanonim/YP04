@@ -1,0 +1,105 @@
+﻿<Window x:Class="HelpDesk.Views.TicketEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HelpDesk.Views"
+        mc:Ignorable="d"
+        Title="HelpDesk — Редактирование заявки" Height="450" Width="800">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Редактирование заявки"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock x:Name="TicketIdTextBlock"
+                   Grid.Row="2"
+                   Text="Заявка №: 0"
+                   FontSize="15"
+                   FontWeight="SemiBold"/>
+
+        <TextBlock Grid.Row="4"
+                   Text="Категория"
+                   Margin="0,0,0,5"/>
+        <ComboBox x:Name="CategoryComboBox"
+                  Grid.Row="5"
+                  Height="35"
+                  FontSize="14">
+            <ComboBoxItem Content="Оборудование"/>
+            <ComboBoxItem Content="ПО"/>
+            <ComboBoxItem Content="Программное обеспечение"/>
+            <ComboBoxItem Content="Сеть"/>
+            <ComboBoxItem Content="Учётная запись"/>
+            <ComboBoxItem Content="Периферия"/>
+            <ComboBoxItem Content="Другое"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="7"
+                   Text="Описание"
+                   Margin="0,0,0,5"/>
+        <TextBox x:Name="DescriptionTextBox"
+                 Grid.Row="8"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 FontSize="14"/>
+
+        <TextBlock Grid.Row="10"
+                   Text="Приоритет"
+                   Margin="0,0,0,5"/>
+        <ComboBox x:Name="PriorityComboBox"
+                  Grid.Row="11"
+                  Height="35"
+                  FontSize="14">
+            <ComboBoxItem Content="Низкий"/>
+            <ComboBoxItem Content="Средний"/>
+            <ComboBoxItem Content="Высокий"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="13"
+                   Text="Статус"
+                   Margin="0,0,0,5"/>
+        <ComboBox x:Name="StatusComboBox"
+                  Grid.Row="14"
+                  Height="35"
+                  FontSize="14">
+            <ComboBoxItem Content="Новая"/>
+            <ComboBoxItem Content="В работе"/>
+            <ComboBoxItem Content="Выполнена"/>
+            <ComboBoxItem Content="Отклонена"/>
+        </ComboBox>
+
+        <StackPanel Grid.Row="16"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+            <Button x:Name="SaveButton"
+                    Content="Сохранить изменения"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton"
+                    Content="Отмена"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
